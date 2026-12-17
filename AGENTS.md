@@ -36,6 +36,8 @@ C++20 библиотека языка стратегий DSL проекта «Т
 - Форматируй только clang-format 18 через `scripts/dev.sh format`, имена проверяет и правит `scripts/dev.sh tidy` / `scripts/dev.sh tidy-fix` (после `tidy-fix` снова `format`).
 
 ## Структура
+- `include/dsl/` — публичный заголовочный интерфейс библиотеки: `dsl.hpp`, `ast.hpp`, `check.hpp`, `interpreter.hpp`, `types.hpp`, `version.hpp`.
+- `src/` — реализация библиотеки `dsl`: `lexer.cpp`, `parser.cpp`, `checker.cpp`, `linter.cpp`, `compiler.cpp`, `interpreter.cpp`, `indicators.cpp`, `format_because.cpp`, `printer.cpp`, `check.cpp`, `version.cpp` и внутренние заголовки `src/internal/` (`analysis.hpp`, `compiled_program.hpp`, `format_because.hpp`, `indicators.hpp`, `lexer.hpp`). Реализованы 22 индикатора теханализа (`dsl#14`) и 22 функции графического анализа (`dsl#16`).
 - `tests/` — тесты на GoogleTest и RapidCheck (цель `dsl_tests`): `version_test.cpp`, `check_test.cpp`, `interpreter_test.cpp`, `property_test.cpp`, `build/flags_test.cpp` (проверка `-ffp-contract=off`).
 - `CMakeLists.txt`, `CMakePresets.json` — конфигурация CMake (пресеты `debug`, `release`, `vcpkg-debug`, `vcpkg-release`).
 - `Dockerfile.dev`, `scripts/dev.sh` — Docker-окружение (`pac-dsl-dev`) для сборки, тестов и проверок стиля.
@@ -45,6 +47,7 @@ C++20 библиотека языка стратегий DSL проекта «Т
 На хосте может не быть компилятора с C++20 — основной путь это Docker. Сборка всегда с `-j2`.
 
 ```bash
+scripts/dev.sh all           # image + test (цель по умолчанию)
 scripts/dev.sh image         # собрать образ pac-dsl-dev (один раз и при смене Dockerfile.dev)
 scripts/dev.sh build         # конфигурация и сборка (пресет debug)
 scripts/dev.sh test          # сборка и ctest
