@@ -5,6 +5,7 @@ add_executable(dsl_tests
   check_test.cpp
   interpreter_test.cpp
   property_test.cpp
+  api_test.cpp
   build/flags_test.cpp)
 
 target_link_libraries(dsl_tests PRIVATE
