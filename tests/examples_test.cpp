@@ -28,8 +28,7 @@ std::string readFile(const std::filesystem::path &Path) {
 
 std::vector<std::filesystem::path> exampleFiles() {
   std::vector<std::filesystem::path> Files;
-  for (const auto &Entry :
-       std::filesystem::directory_iterator(examplesDir())) {
+  for (const auto &Entry : std::filesystem::directory_iterator(examplesDir())) {
     if (Entry.is_regular_file() && Entry.path().extension() == ".dsl") {
       Files.push_back(Entry.path());
     }
