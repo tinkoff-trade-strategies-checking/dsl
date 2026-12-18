@@ -6,6 +6,7 @@ C++20 библиотека языка стратегий DSL для проект
 - `include/dsl/` — публичные заголовки библиотеки (`dsl::dsl`).
 - `src/` — исходный код библиотеки и CLI `dsl_check`.
 - `tests/` — модульные тесты (GoogleTest), тесты свойств (RapidCheck) и CTest-проверки CLI.
+- `examples/` — канонические примеры стратегий (`.dsl`), проверяются тестами.
 - `scripts/dev.sh`, `Dockerfile.dev` — сборка, тесты и проверка стиля в Docker (`pac-dsl-dev`).
 
 ## Сборка и тесты
@@ -24,6 +25,13 @@ scripts/dev.sh tidy
 ```bash
 cmake --preset debug && cmake --build --preset debug -j2 && ctest --preset debug
 ```
+
+## Примеры
+
+- `examples/platform_standard.dsl` — эталонная стратегия платформы из спецификации (`../documentation/dsl.md`).
+- `examples/rsi_rebound.dsl` — простой пример стратегии на RSI.
+
+Примеры проверяются тестом `Examples.*`: парсинг, `check` без ошибок и roundtrip `print -> parse -> astEqual`.
 
 ## CLI `dsl_check`
 

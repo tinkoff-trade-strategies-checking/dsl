@@ -38,7 +38,8 @@ C++20 библиотека языка стратегий DSL проекта «Т
 ## Структура
 - `include/dsl/` — публичный заголовочный интерфейс библиотеки: `dsl.hpp`, `ast.hpp`, `check.hpp`, `interpreter.hpp`, `types.hpp`, `version.hpp`.
 - `src/` — реализация библиотеки `dsl`: `lexer.cpp`, `parser.cpp`, `checker.cpp`, `linter.cpp`, `compiler.cpp`, `interpreter.cpp`, `indicators.cpp`, `format_because.cpp`, `printer.cpp`, `check.cpp`, `version.cpp` и внутренние заголовки `src/internal/` (`analysis.hpp`, `compiled_program.hpp`, `format_because.hpp`, `indicators.hpp`, `lexer.hpp`). Реализованы 22 индикатора теханализа (`dsl#14`) и 22 функции графического анализа (`dsl#16`). `dsl_check.cpp` — CLI `dsl_check` для проверки и форматирования стратегий (`dsl#21`).
-- `tests/` — тесты на GoogleTest и RapidCheck (цель `dsl_tests`): `version_test.cpp`, `check_test.cpp`, `interpreter_test.cpp`, `property_test.cpp`, `build/flags_test.cpp` (проверка `-ffp-contract=off`); CTest-проверки CLI — `cli_test.cmake` и `fixtures/`.
+- `tests/` — тесты на GoogleTest и RapidCheck (цель `dsl_tests`): `version_test.cpp`, `check_test.cpp`, `interpreter_test.cpp`, `property_test.cpp`, `examples_test.cpp`, `api_test.cpp`, `build/flags_test.cpp` (проверка `-ffp-contract=off`); CTest-проверки CLI — `cli_test.cmake` и `fixtures/`.
+- `examples/` — канонические примеры стратегий (`.dsl`), проверяются тестом `Examples.*`.
 - `CMakeLists.txt`, `CMakePresets.json` — конфигурация CMake (пресеты `debug`, `release`, `vcpkg-debug`, `vcpkg-release`).
 - `Dockerfile.dev`, `scripts/dev.sh` — Docker-окружение (`pac-dsl-dev`) для сборки, тестов и проверок стиля.
 - `.github/workflows/ci.yml` — CI (`build-test` для `debug` и `release`, `style`, `pr-size`).
